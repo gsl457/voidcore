@@ -116,10 +116,9 @@ if __name__ == '__main__':
       new_decode = decode_tokens(new_decode, vocab)
     #raw_arr = bytes(new_decode)
     #print(raw_arr.decode('utf-8', errors='replace'))
-    if merges.get(tuple(new_decode)) is None:
+    if merges_done.get(tuple(new_decode)) is None:
       merges_done[tuple(new_decode)] = vocab_count
       vocab_count += 1
-
   vocab_done = {}
   count = 256
   for k in merges_done.keys():
