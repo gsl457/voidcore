@@ -62,11 +62,11 @@ def decode_tokens(tokens, vocab):
   
 if __name__ == '__main__':
 #===========配置区域===============
-  data_file = 'LICENSE.txt'  #训练语料文件
+  data_file = 'doc.txt'  #训练语料文件
   merges_part = 'merges.pkl'  #tuple -> id
   vocab_part = 'vocab.pkl' #id -> tuple
   mid = 12 #出现频率阈值
-  max_size = 32000 #词表最大长度
+  max_size = 60000 #词表最大长度
   log_update = 10 #每log_update轮更新一次日志
 
   try:
@@ -116,8 +116,9 @@ if __name__ == '__main__':
       new_decode = decode_tokens(new_decode, vocab)
     #raw_arr = bytes(new_decode)
     #print(raw_arr.decode('utf-8', errors='replace'))
-    merges_done[tuple(new_decode)] = vocab_count
-    vocab_count += 1
+    if merges.get(tuple(new_decode)) is None:
+      merges_done[tuple(new_decode)] = vocab_count
+      vocab_count += 1
 
   vocab_done = {}
   count = 256
