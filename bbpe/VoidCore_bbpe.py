@@ -1,4 +1,9 @@
 import pickle
+from pathlib import Path
+
+# 这个文件：src/VoidCore_tokenizer.py
+# 往上跳一层，就是项目根 VoidCore/
+ROOT = Path(__file__).resolve().parent.parent
 
 def text_to_bytes(text):
   return list(text.encode('utf-8'))
@@ -62,10 +67,10 @@ def decode_tokens(tokens, vocab):
   
 if __name__ == '__main__':
 #===========配置区域===============
-  data_file = 'doc.txt'  #训练语料文件
-  mes_part = 'mes.pkl' #合并规则文件，tuple -> id
-  merges_part = 'merges.pkl'  #tuple -> id
-  vocab_part = 'vocab.pkl' #id -> tuple
+  data_file = f'{ROOT}/doc/ccl_search_姓氏_1796542508697.txt'  #训练语料文件
+  mes_part = f'{ROOT}/merges/mes.pkl' #合并规则文件，tuple -> id
+  merges_part = f'{ROOT}/merges/merges.pkl'  #tuple -> id
+  vocab_part = f'{ROOT}/merges/vocab.pkl' #id -> tuple
   mid = 15 #出现频率阈值
   max_size = 60000 #词表最大长度
   log_update = 10 #每log_update轮更新一次日志

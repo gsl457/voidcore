@@ -1,4 +1,13 @@
 import pickle
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+with open(f'{ROOT}/merges/vocab.pkl', 'rb')as v:
+  vocab = pickle.load(v)
+
+with open(f'{ROOT}/merges/merges.pkl', 'rb')as m:
+  merges = pickle.load(m)
 
 def text_to_bytes(text):
   return list(text.encode('utf-8'))
@@ -10,7 +19,7 @@ def pairs(bytes_token, ptr_left, ptr_right):
     ptr_left += 1
   return tuple(result)
 
-def tokenizer(bytes_token, merges):
+def tokenizer(bytes_token, merges = merges):
   result = []
   ptr_left = 0
   while ptr_left < len(bytes_token):
@@ -30,9 +39,19 @@ def tokenizer(bytes_token, merges):
         break
   return result
 
+def tokenizer_decode(tokens, vocab = vocab):
+  result = []
+  ptr = 0
+  while ptr < len(tokens):
+    if vocab.get(tokens[ptr]) is not None:
+      for i in vocab.get(tokens[ptr]): 
+        result.append(i)
+    else:
+      result.append(tokens[ptr])
+    ptr += 1
+  return bytes(result).decode('utf-8')
+
 if __name__ == '__main__':
-  with open('merges.pkl', 'rb')as m:
-    merges = pickle.load(m)
-  data = text_to_bytes('I love you')
-  print(tokenizer(data, merges))
+  data = text_to_bytes('VoidCore')
+  print(tokenizer(data))
   
