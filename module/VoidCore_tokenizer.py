@@ -22,8 +22,12 @@ def pairs(bytes_token, ptr_left, ptr_right):
 def tokenizer(bytes_token, merges = merges):
   result = []
   ptr_left = 0
-  while ptr_left < len(bytes_token):
-    ptr_right = len(bytes_token) - 1
+  max_token_length = 0
+  token_len = len(bytes_token)
+  for m in merges:
+    max_token_length = max(max_token_length, len(m))
+  while ptr_left < token_len:
+    ptr_right = min(token_len - 1, ptr_left + max_token_length - 1)
     while ptr_right >= 0:
       max_pairs = pairs(bytes_token, ptr_left, ptr_right)
       max_pairs_id = merges.get(max_pairs)
@@ -54,4 +58,4 @@ def tokenizer_decode(tokens, vocab = vocab):
 if __name__ == '__main__':
   data = text_to_bytes('VoidCore')
   print(tokenizer(data))
-  
+  print(len(merges))
