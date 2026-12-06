@@ -23,7 +23,7 @@ def count_pairs(tokens, merges, vocab, mid):
   for pair_count in pair_count_dict.keys():
     count = pair_count_dict.get(pair_count)
     if count >= mid and pair_count not in merges:
-      next_count = max(vocab.keys()) + 1 if len(vocab) else 256
+      next_count = len(vocab) + 256 if len(vocab) else 256
       merges[pair_count] = next_count
       vocab[next_count] = pair_count
 
@@ -63,9 +63,10 @@ def decode_tokens(tokens, vocab):
 if __name__ == '__main__':
 #===========配置区域===============
   data_file = 'doc.txt'  #训练语料文件
+  mes_part = 'mes.pkl' #合并规则文件，tuple -> id
   merges_part = 'merges.pkl'  #tuple -> id
   vocab_part = 'vocab.pkl' #id -> tuple
-  mid = 12 #出现频率阈值
+  mid = 15 #出现频率阈值
   max_size = 60000 #词表最大长度
   log_update = 10 #每log_update轮更新一次日志
 
@@ -119,14 +120,19 @@ if __name__ == '__main__':
     if merges_done.get(tuple(new_decode)) is None:
       merges_done[tuple(new_decode)] = len(merges_done) + 256
     vocab_count += 1
+
   vocab_done = {}
   count = 256
   for k in merges_done.keys():
     vocab_done[count] = k
     count += 1
 
+with open(mes_part, 'wb')as k:
+  pickle.dump(merges, k)
+
 with open(merges_part, 'wb')as f:
   pickle.dump(merges_done, f)
 
 with open(vocab_part, 'wb')as n:
   pickle.dump(vocab_done, n)
+  
